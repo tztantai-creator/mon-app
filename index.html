@@ -766,8 +766,21 @@ function say(t, who) { const d = document.createElement('div'); d.className = 'b
 const API = window.MON_DATA ? 'api/chat' : D.api;
 const isNote = t => /^\s*บันทึก/.test(t) || (/\d[\d,.]*\s*(บาท|฿)|฿\s*\d/.test(t) && !/\?|ไหม/.test(t));
 $('#chatSub').textContent = API ? 'ต่อกับบอท Mon แล้ว · บันทึกได้ ถามได้' : 'ตอบจากข้อมูลในเครื่อง';
-const sendMon = t => fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({text: t})})
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+// ถามซ้ำด้วย id เดิมจนได้คำตอบ (เน็ตหลุด/จอดับระหว่างรอก็ไม่เสีย) · เซิร์ฟเวอร์ทำงานต่อ id ครั้งเดียว
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+async function sendMon(t, image, id = newId(), gap = 3000) {
+  const end = Date.now() + 300000;
+  for (;;) {
+    try {
+      const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({text: t, image, id})});
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      if (!j.pending) return j;
+    } catch (e) { if (Date.now() > end) throw e; }
+    if (Date.now() > end) throw new Error('timeout');
+    await new Promise(ok => setTimeout(ok, gap));
+  }
+}
 let outbox = [];
 try { outbox = JSON.parse(store.get('mon-outbox') || '[]'); } catch (e) {}
 const saveOutbox = () => store.set('mon-outbox', JSON.stringify(outbox));
@@ -782,9 +795,10 @@ function ask(t) {
     return;
   }
   const wait = say('Mon กำลังพิมพ์…', 'mon typing');
-  sendMon(t).then(r => { wait.remove(); say(r.reply, 'mon'); }).catch(() => {
+  const id = newId();
+  sendMon(t, undefined, id).then(r => { wait.remove(); say(r.reply, 'mon'); }).catch(() => {
     wait.remove();
-    if (isNote(t)) { outbox.push(t); saveOutbox(); say('ติดต่อ Mon ไม่ได้ เก็บไว้ในเครื่องแล้ว จะส่งให้เองเมื่อต่อได้ครับ', 'mon'); }
+    if (isNote(t)) { outbox.push({t, id}); saveOutbox(); say('ติดต่อ Mon ไม่ได้ เก็บไว้ในเครื่องแล้ว จะส่งให้เองเมื่อต่อได้ครับ', 'mon'); }
     else say('ติดต่อ Mon ไม่ได้ตอนนี้ ลองใหม่ภายหลังครับ', 'mon');
   });
 }
@@ -797,17 +811,16 @@ $('#chatPic').addEventListener('change', () => {
     const me = say(t, 'me'); me.insertAdjacentHTML('afterbegin', `<img src="${url}" alt="">`);
     if (!API) { say('ส่งรูปได้เมื่อแอปต่อกับ Mon แล้วครับ', 'mon'); return; }
     const wait = say('Mon กำลังดูรูป…', 'mon typing');
-    fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({text: t, image: url})})
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    sendMon(t, url)
       .then(r => { wait.remove(); say(r.reply, 'mon'); })
-      .catch(() => { wait.remove(); say('ส่งรูปไม่ได้ตอนนี้ (Mac ปิดหรือหลับอยู่) ลองใหม่ภายหลังครับ', 'mon'); });
+      .catch(() => { wait.remove(); say('ส่งรูปไม่ได้ตอนนี้ ลองใหม่ภายหลังครับ', 'mon'); });
   });
 });
 // ส่งบันทึกที่ค้างไว้ตอน Mac ปิด
 (function flush() {
   if (!API || !outbox.length) return;
-  const t = outbox[0];
-  sendMon(t).then(() => { outbox.shift(); saveOutbox(); if (!outbox.length) toast('ส่งบันทึกที่ค้างไว้ให้ Mon แล้ว'); else flush(); }).catch(() => {});
+  const o = outbox[0];
+  sendMon(o.t || o, undefined, o.id).then(() => { outbox.shift(); saveOutbox(); if (!outbox.length) toast('ส่งบันทึกที่ค้างไว้ให้ Mon แล้ว'); else flush(); }).catch(() => {});
 })();
 say(`สวัสดีครับ ${D.owner || ''}\nวันนี้มีอะไรให้ Mon ช่วยไหมครับ? 😊`, 'mon');
 $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('#chatInput').value.trim(); if (t) { $('#chatInput').value = ''; ask(t); } });
