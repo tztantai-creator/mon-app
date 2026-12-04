@@ -773,7 +773,7 @@ try { outbox = JSON.parse(store.get('mon-outbox') || '[]'); } catch (e) {}
 const saveOutbox = () => store.set('mon-outbox', JSON.stringify(outbox));
 function ask(t) {
   say(t, 'me');
-  const local = isNote(t) ? null : answer(t);
+  const local = isNote(t) || API ? null : answer(t);  // ต่อบอทได้ = ให้ Hermes ตอบเองทุกข้อ
   if (local) { setTimeout(() => say(local, 'mon'), 300); return; }
   if (!API) {
     if (isNote(t)) { outbox.push(t); saveOutbox(); }
@@ -784,8 +784,8 @@ function ask(t) {
   const wait = say('Mon กำลังพิมพ์…', 'mon typing');
   sendMon(t).then(r => { wait.remove(); say(r.reply, 'mon'); }).catch(() => {
     wait.remove();
-    if (isNote(t)) { outbox.push(t); saveOutbox(); say('ติดต่อ Mac ไม่ได้ (ปิดหรือหลับอยู่) เก็บไว้ในเครื่องแล้ว จะส่งให้ Mon เองเมื่อ Mac เปิดครับ', 'mon'); }
-    else say('ติดต่อ Mon ไม่ได้ตอนนี้ (Mac ปิดหรือหลับอยู่) ลองใหม่ภายหลังครับ', 'mon');
+    if (isNote(t)) { outbox.push(t); saveOutbox(); say('ติดต่อ Mon ไม่ได้ เก็บไว้ในเครื่องแล้ว จะส่งให้เองเมื่อต่อได้ครับ', 'mon'); }
+    else say('ติดต่อ Mon ไม่ได้ตอนนี้ ลองใหม่ภายหลังครับ', 'mon');
   });
 }
 // แนบรูป (ใบเสร็จ สลิป อาหาร ฯลฯ) → ส่งให้บอท Mon อ่าน
@@ -795,7 +795,7 @@ $('#chatPic').addEventListener('change', () => {
   shrink(f, 1280, url => {
     const t = $('#chatInput').value.trim(); $('#chatInput').value = '';
     const me = say(t, 'me'); me.insertAdjacentHTML('afterbegin', `<img src="${url}" alt="">`);
-    if (!API) { say('ส่งรูปได้เมื่อแอปต่อกับ Mon แล้วครับ (ต้องเปิด Mac)', 'mon'); return; }
+    if (!API) { say('ส่งรูปได้เมื่อแอปต่อกับ Mon แล้วครับ', 'mon'); return; }
     const wait = say('Mon กำลังดูรูป…', 'mon typing');
     fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({text: t, image: url})})
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -874,6 +874,20 @@ function lockApp() { store.del('mon-key'); location.reload(); }
 function hideSplash() { $('#splash').classList.add('hide'); store.set('mon-seen', '1'); }
 if (store.get('mon-seen')) $('#splash').style.display = 'none';
 
+// ข้อมูลสดจากเครื่องเดียวกับบอท (ไม่ต้องรอ Mac ส่ง) · ติดต่อไม่ได้ใน 8 วิ = ใช้ชุดล่าสุดบน GitHub
+async function openApp(d) {
+  if (d.api) {
+    try {
+      const get = fetch(d.api.replace(/api\/chat$/, 'data.js'), {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+      const js = await Promise.race([get, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]);
+      const live = JSON.parse(js.slice(js.indexOf('=') + 1).trim().replace(/;$/, ''));
+      live.api = d.api;
+      d = live;
+    } catch (e) {}
+  }
+  start(d);
+}
+
 async function boot() {
   if (window.MON_DATA) return start(window.MON_DATA);
   const msg = $('#lockMsg'), sp = $('#splash');
@@ -892,7 +906,7 @@ async function boot() {
       const s = JSON.parse(saved);
       if (s.salt === enc.salt) {
         const key = await crypto.subtle.importKey('raw', fromB64(s.k), 'AES-GCM', false, ['decrypt']);
-        return start(await decryptData(enc, key));
+        return openApp(await decryptData(enc, key));
       }
     } catch (e) {}
   }
@@ -907,7 +921,7 @@ async function boot() {
       const data = await decryptData(enc, key);
       store.set('mon-key', JSON.stringify({salt: enc.salt, k: toB64(await crypto.subtle.exportKey('raw', key))}));
       pw.blur(); hideSplash();
-      start(data);
+      openApp(data);
     } catch (err) {
       msg.textContent = 'รหัสไม่ถูก ลองใหม่';
       const lf = $('#lockForm'); lf.classList.remove('shake'); void lf.offsetWidth; lf.classList.add('shake');
