@@ -884,8 +884,24 @@ async function openApp(d) {
       live.api = d.api;
       d = live;
     } catch (e) {}
+    watchData(d);
   }
   start(d);
+}
+
+// ข้อมูลเปลี่ยน (จาก Telegram/เครื่องอื่น) → โหลดหน้าใหม่เอง · ไม่โหลดทับตอนอยู่หน้าแชทหรือกำลังพิมพ์
+const sig = o => JSON.stringify(Object.assign({}, o, {generated_at: 0, api: 0}));
+function watchData(d) {
+  const url = d.api.replace(/api\/chat$/, 'data.js'), shown = sig(d);
+  const check = async () => {
+    if (document.hidden || location.hash.includes('chat') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    try {
+      const js = await (await fetch(url, {cache: 'no-store', signal: AbortSignal.timeout(8000)})).text();
+      if (sig(JSON.parse(js.slice(js.indexOf('=') + 1).trim().replace(/;$/, ''))) !== shown) location.reload();
+    } catch (e) {}
+  };
+  setInterval(check, 15000);
+  document.addEventListener('visibilitychange', check);
 }
 
 async function boot() {
