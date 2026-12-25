@@ -213,9 +213,31 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
 .legend{margin-left:14px;font-size:13px;line-height:1.9}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
 @media (prefers-reduced-motion:reduce){.lid,.tip.swap,.view.active{animation:none}.ring .val{transition:none}}
+/* ไอคอนเส้นชุดเดียวทั้งแอป */
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.13em;flex:none}
+.ic,.tile,.empty b,.avatar{color:var(--blue)}
+.ic .i{width:19px;height:19px}.tile .i{width:26px;height:26px}
+.tabbar b .i{width:22px;height:22px}
+.cam{color:#fff}.refresh .i{vertical-align:-.2em}
+.sbox{display:flex;align-items:center;background:var(--blue-soft);border-radius:99px;padding:0 14px;margin-bottom:4px;color:var(--muted)}
+.sbox input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;padding:9px 0 9px 8px;color:var(--ink);outline:none}
+.sbox:focus-within{box-shadow:0 0 0 2px var(--blue)}
+.dayh{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:12px 0 2px;font-weight:700}
+.prog i.over{background:var(--red)!important}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--blue-soft);margin:12px 0 8px}
+.stack i{display:block;height:100%}
+.legrow{display:flex;align-items:center;font-size:13px;padding:3px 0}
+.legrow i{width:10px;height:10px;border-radius:3px;margin-right:8px;flex:none}
+.legrow span{flex:1;color:var(--muted)}
+.bars.year{height:110px}.bars.year>div+div{margin-left:4px}.bars.year div{font-size:10px}
+.bars.year i{border-radius:6px;margin-bottom:4px;background:#ffd58a;position:relative;overflow:hidden;min-height:0}
+.bars.year i u{position:absolute;left:0;right:0;bottom:0;background:var(--blue)}
+.lim{border:0;background:none;color:var(--blue);font:inherit;font-size:12px;padding:6px 0 0;cursor:pointer;display:block}
 </style>
 </head>
 <body>
+<!-- ไอคอน: Lucide (ISC) -->
+<svg style="display:none"><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-fuel" viewBox="0 0 24 24"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5" /> <path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16" /> <path d="M2 21h13" /> <path d="M3 9h11" /></symbol><symbol id="i-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /> <path d="M20.054 15.987H3.946" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></symbol><symbol id="i-receipt-text" viewBox="0 0 24 24"><path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol><symbol id="i-users-round" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
 <div class="app">
 
 <div class="splash photo" id="splash">
@@ -237,7 +259,7 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
 <section class="view" id="v-home">
   <div class="head">
     <div><h1><span id="hello"></span> <span id="ownerName"></span></h1><small id="today"></small></div>
-    <div class="sp"></div><a class="avatar me" id="hAvatar" href="#profile" aria-label="โปรไฟล์">🧑🏻</a><button class="refresh" onclick="location.reload()" aria-label="โหลดข้อมูลใหม่">↻</button>
+    <div class="sp"></div><a class="avatar me" id="hAvatar" href="#profile" aria-label="โปรไฟล์"><svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg></a><button class="refresh" onclick="location.reload()" aria-label="โหลดข้อมูลใหม่"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button>
   </div>
   <div class="mon-say">
     <div class="mascot" id="mascot"></div>
@@ -256,20 +278,20 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
   <div class="card"><h2>30 วันข้างหน้า <span id="nextTotal"></span></h2><div class="strip" id="next30"></div></div>
   <div class="card"><h2>วันนี้ต้องทำ <span id="todoN"></span></h2><div id="todo"></div></div>
   <div class="card subs-sum" onclick="location.hash='#subs'">
-    <span class="ic">🔁</span>
+    <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg></span>
     <div class="grow">สมาชิกรายเดือน <b id="hSubs"></b><small id="hSubsN"></small></div>
     <span class="chev">›</span>
   </div>
   <div class="card">
     <div class="grid">
-      <a href="#chat"><div class="tile" style="background:#e3f0ff">💬</div>คุยกับ Mon</a>
-      <a href="#travel"><div class="tile" style="background:#e6f6ff">✈️</div>เที่ยว</a>
-      <a href="#money"><div class="tile" style="background:#e1f7ec">💰</div>Money</a>
-      <a href="#subs"><div class="tile" style="background:#fff1dc">🔁</div>สมาชิก</a>
-      <a href="#calendar"><div class="tile" style="background:#ffe7ee">📅</div>ปฏิทิน</a>
-      <a href="#bank"><div class="tile" style="background:#e3f0ff">🏦</div>ธนาคาร</a>
-      <a href="#ai"><div class="tile" style="background:#eef0ff">🤖</div>ค่า AI</a>
-      <a href="#food"><div class="tile" style="background:#fff4e0">🍜</div>อาหาร</a>
+      <a href="#chat"><div class="tile" style="background:#e3f0ff"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></div>คุยกับ Mon</a>
+      <a href="#travel"><div class="tile" style="background:#e6f6ff"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></div>เที่ยว</a>
+      <a href="#money"><div class="tile" style="background:#e1f7ec"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></div>Money</a>
+      <a href="#subs"><div class="tile" style="background:#fff1dc"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg></div>สมาชิก</a>
+      <a href="#calendar"><div class="tile" style="background:#ffe7ee"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></div>ปฏิทิน</a>
+      <a href="#bank"><div class="tile" style="background:#e3f0ff"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg></div>ธนาคาร</a>
+      <a href="#ai"><div class="tile" style="background:#eef0ff"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg></div>ค่า AI</a>
+      <a href="#food"><div class="tile" style="background:#fff4e0"><svg class="i" aria-hidden="true"><use href="#i-utensils"/></svg></div>อาหาร</a>
     </div>
   </div>
   <p class="foot" id="gen"></p>
@@ -277,26 +299,40 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
 
 <!-- CHAT -->
 <section class="view" id="v-chat">
-  <div class="head"><a class="back" href="#home">‹</a><div class="avatar">🐱</div><div><h1 style="font-size:18px">Mon</h1><small id="chatSub">Personal CEO</small></div></div>
+  <div class="head"><a class="back" href="#home">‹</a><div class="avatar"><img src="mon-cat.jpg" alt=""></div><div><h1 style="font-size:18px">Mon</h1><small id="chatSub">Personal CEO</small></div></div>
   <div id="msgs"></div>
   <div class="quick">
     <button>เดือนนี้ใช้ไปกี่บาท</button><button>มีนัดอะไรบ้าง</button><button>สมาชิกอะไรจะตัดเงิน</button><button>ใช้กับ AI ไปเท่าไหร่</button><button>บัญชี SCB เดือนนี้</button><button>กินอะไรไปบ้าง</button><button>บันทึก: </button>
   </div>
-  <form id="chatForm"><button type="button" class="clip" id="clipBtn" aria-label="แนบรูป">📎</button><input type="file" id="chatPic" accept="image/*" hidden><input id="chatInput" placeholder="ถาม หรือบันทึก เช่น กินข้าว 50 บาท" autocomplete="off"><button aria-label="ส่ง">➤</button></form>
+  <form id="chatForm"><button type="button" class="clip" id="clipBtn" aria-label="แนบรูป"><svg class="i" aria-hidden="true"><use href="#i-paperclip"/></svg></button><input type="file" id="chatPic" accept="image/*" hidden><input id="chatInput" placeholder="ถาม หรือบันทึก เช่น กินข้าว 50 บาท" autocomplete="off"><button aria-label="ส่ง"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button></form>
 </section>
 
 <!-- MONEY -->
 <section class="view" id="v-money">
   <div class="head"><a class="back" href="#home">‹</a><div><h1>Money</h1><small>การเงินของคุณ (จาก MON)</small></div></div>
+  <div class="chips" id="mChips"></div>
   <div class="card">
     <div class="note">ยอดใช้จ่าย <span id="mLabel"></span></div>
     <div class="big" id="mTotal"></div>
     <div class="note" id="mCmp"></div>
+    <div class="note strong" id="mPace"></div>
     <div class="bars" id="bars"></div>
-    <p class="note">แท่ง = บันทึกของ MON + รายจ่ายจากบัญชี SCB (เดือนไหนมีมากกว่าใช้ตัวนั้น)</p>
+    <p class="note">แตะแท่งเพื่อดูเดือนนั้น</p>
   </div>
-  <div class="card"><h2>หมวดเดือนนี้</h2><div id="cats"></div></div>
-  <div class="card"><h2>รายการล่าสุด <span id="expN"></span></h2><div id="exps"></div></div>
+  <div class="card" id="incCard">
+    <h2>รายได้ทั้งปี <span id="incY"></span></h2>
+    <div class="big" id="incTotal"></div>
+    <div class="note" id="incSub"></div>
+    <div class="stack" id="incStack"></div>
+    <div id="incLeg"></div>
+    <div class="bars year" id="incBars"></div>
+    <p class="note" id="incNote"></p>
+    <h2 style="margin-top:14px">เงินเข้าจากใคร</h2><div id="incWho"></div>
+  </div>
+  <div class="card"><h2>หมวด <span>แตะเพื่อดูรายการ</span></h2><div id="cats"></div></div>
+  <div class="card" id="topCard"><h2>จ่ายให้ใครมากสุด <span>5 อันดับ</span></h2><div id="tops"></div></div>
+  <div class="card"><h2><span id="expT" style="font:inherit;color:inherit"></span> <span id="expN"></span></h2><label class="sbox"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="expQ" type="search" placeholder="ค้นชื่อ ร้าน หรือยอดเงิน" aria-label="ค้นหารายจ่าย" autocomplete="off"></label><div id="exps"></div></div>
+  <div class="card" id="outCard"><h2>ไม่รวมในยอด <span id="outN"></span></h2><p class="note">ถอนเงินสด · เติมวอลเล็ต</p><div id="outs"></div></div>
 </section>
 
 <!-- SUBSCRIPTIONS -->
@@ -344,7 +380,7 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
       <p class="note" id="tMsg" style="margin-top:8px"></p>
     </form>
   </div>
-  <p class="foot">ทริปเก็บในเครื่องนี้ · รูปสถานที่จาก Wikimedia Commons · แตะรูปเพื่อเปลี่ยน · 📷 ใช้รูปของคุณเอง</p>
+  <p class="foot">ทริปเก็บในเครื่องนี้ · รูปสถานที่จาก Wikimedia Commons · แตะรูปเพื่อเปลี่ยน · <svg class="i" aria-hidden="true"><use href="#i-camera"/></svg> ใช้รูปของคุณเอง</p>
 </section>
 
 <!-- FOOD -->
@@ -359,42 +395,42 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
   <div class="head"><a class="back" href="#profile">‹</a><div><h1>ตั้งค่า</h1><small>ปรับแอปให้เป็นของคุณ</small></div></div>
   <h3 class="set-h">หน้าตาแอป</h3>
   <div class="card set">
-    <button class="row" data-pick="mon-avatar"><span class="ic">🧑🏻</span><div class="grow">รูปโปรไฟล์<small>เลือกจากคลังรูปในเครื่อง</small></div><span class="chev">›</span></button>
+    <button class="row" data-pick="mon-avatar"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg></span><div class="grow">รูปโปรไฟล์<small>เลือกจากคลังรูปในเครื่อง</small></div><span class="chev">›</span></button>
     <button class="row" data-pick="mon-mascot"><span class="ic"><img class="mini" src="mon-cat.jpg" alt=""></span><div class="grow">รูปแมว Mon<small>ตัวที่พูดในหน้าแรกและแชท</small></div><span class="chev">›</span></button>
-    <button class="row" data-pick="mon-splash"><span class="ic">🖼️</span><div class="grow">ภาพหน้าเปิด<small>แนะนำภาพแนวตั้ง</small></div><span class="chev">›</span></button>
-    <button class="row" id="setName"><span class="ic">✏️</span><div class="grow">ชื่อที่แสดง<small id="setNameNow"></small></div><span class="chev">›</span></button>
-    <button class="row" id="setQuote"><span class="ic">💬</span><div class="grow">คำคมในโปรไฟล์<small>แตะเพื่อแก้</small></div><span class="chev">›</span></button>
-    <button class="row" id="showSplash"><span class="ic">✨</span><div class="grow">ดูหน้าเปิดอีกครั้ง</div><span class="chev">›</span></button>
-    <button class="row" id="resetLook"><span class="ic">↩️</span><div class="grow">กลับเป็นรูปเดิมทั้งหมด</div><span class="chev">›</span></button>
+    <button class="row" data-pick="mon-splash"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span><div class="grow">ภาพหน้าเปิด<small>แนะนำภาพแนวตั้ง</small></div><span class="chev">›</span></button>
+    <button class="row" id="setName"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg></span><div class="grow">ชื่อที่แสดง<small id="setNameNow"></small></div><span class="chev">›</span></button>
+    <button class="row" id="setQuote"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span><div class="grow">คำคมในโปรไฟล์<small>แตะเพื่อแก้</small></div><span class="chev">›</span></button>
+    <button class="row" id="showSplash"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span><div class="grow">ดูหน้าเปิดอีกครั้ง</div><span class="chev">›</span></button>
+    <button class="row" id="resetLook"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-undo-2"/></svg></span><div class="grow">กลับเป็นรูปเดิมทั้งหมด</div><span class="chev">›</span></button>
   </div>
   <input type="file" id="picker" accept="image/*" hidden>
   <h3 class="set-h">ระบบ</h3>
   <div class="card">
-    <div class="row"><span class="ic">🔄</span><div class="grow">อัปเดตข้อมูล<small>Mac เปิดอยู่ = อัปเดตเองทุก 30 นาที</small></div></div>
-    <div class="row" onclick="lockApp()" style="cursor:pointer"><span class="ic">🔒</span><div class="grow">ล็อกแอป<small>ลบรหัสที่จำไว้ในเครื่องนี้</small></div></div>
-    <div class="row"><span class="ic">💬</span><div class="grow">บันทึกเพิ่ม<small>บอก Mon ทาง Telegram หรือ “บันทึก MON: …”</small></div></div>
+    <div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg></span><div class="grow">อัปเดตข้อมูล<small>Mac เปิดอยู่ = อัปเดตเองทุก 30 นาที</small></div></div>
+    <div class="row" onclick="lockApp()" style="cursor:pointer"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="grow">ล็อกแอป<small>ลบรหัสที่จำไว้ในเครื่องนี้</small></div></div>
+    <div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span><div class="grow">บันทึกเพิ่ม<small>บอก Mon ทาง Telegram หรือ “บันทึก MON: …”</small></div></div>
   </div>
 </section>
 
 <!-- PROFILE -->
 <section class="view" id="v-profile">
   <div class="card" style="text-align:center">
-    <button class="avatar me-pic" id="pAvatar" data-pick="mon-avatar" aria-label="เปลี่ยนรูปโปรไฟล์">🧑🏻<span class="cam">📷</span></button>
+    <button class="avatar me-pic" id="pAvatar" data-pick="mon-avatar" aria-label="เปลี่ยนรูปโปรไฟล์"><svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg><span class="cam"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></span></button>
     <h1 style="font-size:20px" id="pName"></h1><p class="note">Personal CEO</p>
     <p style="margin-top:10px;font-size:14px" id="pQuote"></p>
   </div>
   <div class="card" id="pStats"></div>
   <div class="card set">
-    <a class="row" href="#settings"><span class="ic">⚙️</span><div class="grow">ตั้งค่า<small>รูป ชื่อ หน้าเปิด ล็อกแอป</small></div><span class="chev">›</span></a>
+    <a class="row" href="#settings"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></span><div class="grow">ตั้งค่า<small>รูป ชื่อ หน้าเปิด ล็อกแอป</small></div><span class="chev">›</span></a>
   </div>
 </section>
 
 <nav class="tabbar">
-  <a href="#home"><b>🏠</b>หน้าแรก</a>
-  <a href="#chat"><b>💬</b>แชท</a>
-  <a href="#calendar"><b>📅</b>ปฏิทิน</a>
-  <a href="#money"><b>💰</b>เงิน</a>
-  <a href="#profile"><b>👤</b>โปรไฟล์</a>
+  <a href="#home"><b><svg class="i" aria-hidden="true"><use href="#i-house"/></svg></b>หน้าแรก</a>
+  <a href="#chat"><b><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></b>แชท</a>
+  <a href="#calendar"><b><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></b>ปฏิทิน</a>
+  <a href="#money"><b><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></b>เงิน</a>
+  <a href="#profile"><b><svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg></b>โปรไฟล์</a>
 </nav>
 </div>
 
@@ -408,7 +444,17 @@ const baht = n => '฿' + Number(n || 0).toLocaleString('th-TH', {maximumFractio
 const thDate = s => s ? new Date(s + 'T00:00:00').toLocaleDateString('th-TH', {day: 'numeric', month: 'short'}) : '';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const daysTo = s => Math.round((new Date(s + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
-const CAT_IC = {'ซอฟต์แวร์/AI': '🤖', 'อาหาร': '🍜', 'สุขภาพ': '🦷', 'เดินทาง': '⛽'};
+const CAT_IC = {'ซอฟต์แวร์/AI': '<svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg>', 'อาหาร': '<svg class="i" aria-hidden="true"><use href="#i-utensils"/></svg>', 'สุขภาพ': '<svg class="i" aria-hidden="true"><use href="#i-heart-pulse"/></svg>', 'เดินทาง': '<svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg>', 'ครอบครัว': '<svg class="i" aria-hidden="true"><use href="#i-users-round"/></svg>', 'ค่าธรรมเนียม': '<svg class="i" aria-hidden="true"><use href="#i-banknote"/></svg>',
+  'มือถือ/เน็ต': '<svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg>', 'แอป/ดิจิทัล': '<svg class="i" aria-hidden="true"><use href="#i-gamepad-2"/></svg>', 'อุปกรณ์': '<svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg>', 'ร้านสะดวกซื้อ': '<svg class="i" aria-hidden="true"><use href="#i-store"/></svg>', 'โอนให้บริษัท': '<svg class="i" aria-hidden="true"><use href="#i-building-2"/></svg>', 'ร้านค้า': '<svg class="i" aria-hidden="true"><use href="#i-shopping-cart"/></svg>', 'โอนให้คน': '<svg class="i" aria-hidden="true"><use href="#i-hand-coins"/></svg>', 'ช้อปปิ้ง': '<svg class="i" aria-hidden="true"><use href="#i-shopping-bag"/></svg>', 'บิล': '<svg class="i" aria-hidden="true"><use href="#i-receipt-text"/></svg>', x: '<svg class="i" aria-hidden="true"><use href="#i-package"/></svg>'};
+// แสดงทีละ 50 แถว กันเครื่องเก่าหน่วง
+function paged(box, rows, empty, n = 50) {
+  box.innerHTML = rows.slice(0, n).join('') || `<div class="empty">${empty}</div>`;
+  if (rows.length <= n) return;
+  const b = document.createElement('button');
+  b.className = 'link'; b.textContent = `ดูเพิ่ม (อีก ${rows.length - n} รายการ)`;
+  b.onclick = () => paged(box, rows, empty, n + 50);
+  box.appendChild(b);
+}
 
 // home
 $('#ownerName').textContent = D.owner || '';
@@ -538,12 +584,12 @@ function renderTrips() {
       <div class="info"><h2>${esc(hero.place)}</h2><p>${tripDates(hero)}${hero.budget ? ' · งบ ' + baht(hero.budget) : ''}</p>
       <div class="bar"><div><i style="width:${st.pct}%"></i></div>${st.text}</div></div></div>`;
   } else {
-    $('#tripHero').innerHTML = `<div class="card"><div class="empty"><b>✈️</b>เพิ่มทริปแรกด้านล่าง แล้ว Mon จะหารูปสถานที่ให้</div></div>`;
+    $('#tripHero').innerHTML = `<div class="card"><div class="empty"><b><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></b>เพิ่มทริปแรกด้านล่าง แล้ว Mon จะหารูปสถานที่ให้</div></div>`;
   }
   $('#tripN').textContent = trips.length ? trips.length + ' ทริป' : '';
   $('#tripList').innerHTML = trips.map(t => `<div class="row"><span class="thumb" style="${tripPhoto(t) ? `background-image:url('${tripPhoto(t)}')` : ''}"></span>
     <div class="grow">${esc(t.place)}<small>${tripDates(t)} · ${tripState(t).text}</small></div>
-    <button class="photo-btn" data-pick="trip:${t.id}" aria-label="ใช้รูปของฉัน">📷</button><button class="del" data-del="${t.id}" aria-label="ลบทริป">✕</button></div>`).join('') || '<div class="empty">ยังไม่มีทริป</div>';
+    <button class="photo-btn" data-pick="trip:${t.id}" aria-label="ใช้รูปของฉัน"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></button><button class="del" data-del="${t.id}" aria-label="ลบทริป"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('') || '<div class="empty">ยังไม่มีทริป</div>';
 }
 
 async function loadPhotos(t) {
@@ -596,7 +642,7 @@ function shrink(file, maxW, cb) {
 const picSize = {'mon-avatar': 320, 'mon-mascot': 320, 'mon-splash': 1200, trip: 1000};
 function applyLook() {
   const av = store.get('mon-avatar'), ms = store.get('mon-mascot'), sp = store.get('mon-splash');
-  ['#pAvatar', '#hAvatar'].forEach(s => { const el = $(s); el.innerHTML = (av ? `<img src="${av}" alt="">` : '🧑🏻') + (s === '#pAvatar' ? '<span class="cam">📷</span>' : ''); });
+  ['#pAvatar', '#hAvatar'].forEach(s => { const el = $(s); el.innerHTML = (av ? `<img src="${av}" alt="">` : '<svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg>') + (s === '#pAvatar' ? '<span class="cam"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></span>' : ''); });
   const cat = `<img src="${ms || 'mon-cat.jpg'}" alt="">`;
   $('#mascot').innerHTML = cat;
   document.querySelectorAll('#v-chat .avatar').forEach(el => { el.innerHTML = cat; });
@@ -640,7 +686,7 @@ $('#resetLook').addEventListener('click', () => {
 applyLook();
 
 const nextTrip = trips.filter(t => t.start > todayIso)[0];
-if (nextTrip) { tips.unshift([`อีก ${daysTo(nextTrip.start)} วันได้ไป${nextTrip.place}แล้ว ✈️`, tripDates(nextTrip)]); showTip(false); }
+if (nextTrip) { tips.unshift([`อีก ${daysTo(nextTrip.start)} วันได้ไป${nextTrip.place}แล้ว`, tripDates(nextTrip)]); showTip(false); }
 
 const doneKey = 'mon-done';
 let done = {};
@@ -649,10 +695,10 @@ function renderTodo() {
   $('#todoN').textContent = D.todo.length + ' รายการ';
   $('#todo').innerHTML = D.todo.length ? D.todo.map((t, i) => {
     const k = t.text + t.when, on = done[k];
-    return `<div class="row"><button class="check ${on ? 'on' : ''}" data-k="${esc(k)}">${on ? '✓' : ''}</button>
+    return `<div class="row"><button class="check ${on ? 'on' : ''}" data-k="${esc(k)}">${on ? '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>' : ''}</button>
       <div class="grow ${on ? 'done' : ''}">${esc(t.text)}<small>${thDate(t.when)} · อีก ${daysTo(t.when)} วัน</small></div>
       <span class="tag ${t.kind === 'ตัดเงิน' ? 'warn' : ''}">${t.kind}</span></div>`;
-  }).join('') : '<div class="empty">ไม่มีงานค้าง 🎉</div>';
+  }).join('') : '<div class="empty">ไม่มีงานค้าง</div>';
 }
 $('#todo').addEventListener('click', e => {
   const b = e.target.closest('.check'); if (!b) return;
@@ -663,48 +709,121 @@ $('#todo').addEventListener('click', e => {
 renderTodo();
 
 // money
-$('#mLabel').textContent = D.month_label || '';
-$('#mTotal').textContent = baht(D.month_total);
-$('#mCmp').textContent = cmp;
 const vals = D.months.map(m => Math.max(m.mon, m.bank));
 const maxV = Math.max(...vals, 1);
 $('#bars').innerHTML = D.months.map((m, i) =>
-  `<div class="${i === D.months.length - 1 ? 'cur' : ''}" title="${baht(vals[i])}"><i style="height:${vals[i] / maxV * 100}%"></i>${m.label}</div>`).join('');
+  `<div class="${i === D.months.length - 1 ? 'cur' : ''}" title="${baht(vals[i])}" data-m="${m.key}"><i style="height:${vals[i] / maxV * 84}%"></i>${m.label}</div>`).join('');
 const COLORS = ['#3d8bf2', '#ff8fab', '#ffb02e', '#2fb67c', '#9c8cff', '#8cc4ff'];
 const C2 = 2 * Math.PI * 38;
-let acc = 0;
-const donut = D.categories.length ? `<div class="donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" stroke="var(--blue-soft)"/>${
-  D.categories.map((c, i) => {
-    const len = c.amount / (D.month_total || 1) * C2, s = `<circle cx="50" cy="50" r="38" stroke="${COLORS[i % 6]}" stroke-dasharray="${len} ${C2 - len}" stroke-dashoffset="${-acc}"/>`;
-    acc += len; return s;
-  }).join('')}</svg><div class="legend">${D.categories.map((c, i) => `<div><i style="background:${COLORS[i % 6]}"></i>${esc(c.name)} ${c.pct}%</div>`).join('')}</div></div>` : '';
-$('#cats').innerHTML = donut + (D.categories.map((c, i) =>
-  `<div class="row"><span class="ic">${CAT_IC[c.name] || '📦'}</span><div class="grow">${esc(c.name)}<div class="prog"><i style="width:${c.pct}%;background:${COLORS[i % 6]}"></i></div></div><span class="amt">${baht(c.amount)}</span></div>`).join('')
-  || '<div class="empty">ยังไม่มีรายจ่ายเดือนนี้</div>');
-$('#expN').textContent = D.expenses.length + ' รายการ';
-$('#exps').innerHTML = D.expenses.map(e =>
-  `<div class="row"><span class="ic">${CAT_IC[e.cat] || '📦'}</span><div class="grow"><div class="ell">${esc(e.text)}</div><small>${thDate(e.date)} · ${esc(e.cat)}</small></div><span class="amt">${baht(e.amount)}</span></div>`).join('');
+const TH_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const mName = k => TH_M[Number(k.slice(5, 7)) - 1] + ' ' + (Number(k.slice(0, 4)) + 543);
+const curM = D.months[D.months.length - 1].key;
+const ym = d => (d || '').slice(0, 7);
+const sum = a => a.reduce((t, x) => t + Number(x.amount || 0), 0);
+const outsAll = D.bank_recent.filter(t => t.cls === 'bank_to_cash' || t.cls === 'wallet_transfer');
+const mKeys = [curM].concat(D.expenses.concat(outsAll).map(x => ym(x.date))).filter((k, i, a) => k && k <= curM && a.indexOf(k) === i).sort().reverse();
+let mSel = curM, cSel = '', limits = {};
+try { limits = JSON.parse(store.get('mon-limits') || '{}') || {}; } catch (e) {}  // เพดานต่อหมวด เก็บในเครื่องนี้
+const who = e => String(e.who || e.text || '').replace(/^(นางสาว|นาย|นาง|น\.ส\.|บริษัท|บจก\.)\s*/, '').trim();
+function renderList(list) {
+  const q = $('#expQ').value.trim().toLowerCase().replace(/,/g, '');
+  const show = list.filter(e => (!cSel || e.cat === cSel) && (!q || (e.text + ' ' + e.cat + ' ' + e.amount).toLowerCase().replace(/,/g, '').indexOf(q) >= 0));
+  const day = {};
+  show.forEach(e => { day[e.date] = (day[e.date] || 0) + Number(e.amount || 0); });
+  $('#expT').textContent = cSel || 'รายการทั้งหมด';
+  $('#expN').textContent = show.length + ' รายการ · ' + baht(sum(show));
+  paged($('#exps'), show.map((e, i) =>
+    (i && show[i - 1].date === e.date ? '' : `<div class="dayh"><span>${thDate(e.date)}</span><span>${baht(day[e.date])}</span></div>`)
+    + `<div class="row"><span class="ic">${CAT_IC[e.cat] || CAT_IC.x}</span><div class="grow"><div class="ell">${esc(who(e))}</div><small>${esc(e.cat)}</small></div><span class="amt">${baht(e.amount)}</span></div>`), q ? 'ไม่พบรายการที่ค้น' : 'ไม่มีรายการ');
+}
+function renderMoney() {
+  const list = D.expenses.filter(e => ym(e.date) === mSel), total = sum(list), by = {};
+  list.forEach(e => { by[e.cat] = (by[e.cat] || 0) + Number(e.amount || 0); });
+  const cats = Object.keys(by).map(k => ({name: k, amount: by[k], pct: total ? Math.round(by[k] * 100 / total) : 0})).sort((a, b) => b.amount - a.amount);
+  $('#mLabel').textContent = mName(mSel);
+  $('#mTotal').textContent = baht(total);
+  const pk = mKeys[mKeys.indexOf(mSel) + 1], prev = pk ? sum(D.expenses.filter(e => ym(e.date) === pk)) : 0;
+  const df = prev ? Math.round((total - prev) * 100 / prev) : null;
+  $('#mCmp').textContent = df === null ? 'ไม่มีเดือนก่อนให้เทียบ' : (df >= 0 ? '▲ ' : '▼ ') + Math.abs(df) + '% จาก ' + mName(pk);
+  let acc = 0;
+  $('#cats').innerHTML = (cats.length ? `<div class="donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" stroke="var(--blue-soft)"/>${
+    cats.map((c, i) => {
+      const len = c.amount / (total || 1) * C2, s = `<circle cx="50" cy="50" r="38" stroke="${COLORS[i % 6]}" stroke-dasharray="${len} ${C2 - len}" stroke-dashoffset="${-acc}"/>`;
+      acc += len; return s;
+    }).join('')}</svg><div class="legend">${cats.slice(0, 6).map((c, i) => `<div><i style="background:${COLORS[i % 6]}"></i>${esc(c.name)} ${c.pct}%</div>`).join('')}</div></div>` : '')
+    + (cats.map((c, i) => `<div class="row" role="button" tabindex="0" data-c="${esc(c.name)}" style="cursor:pointer${cSel && cSel !== c.name ? ';opacity:.45' : ''}"><span class="ic">${CAT_IC[c.name] || '<svg class="i" aria-hidden="true"><use href="#i-package"/></svg>'}</span><div class="grow">${esc(c.name)}<div class="prog"><i class="${limits[c.name] && c.amount > limits[c.name] ? 'over' : ''}" style="width:${limits[c.name] ? Math.min(100, c.amount * 100 / limits[c.name]) : c.pct}%;background:${COLORS[i % 6]}"></i></div><button class="lim" data-l="${esc(c.name)}">${!limits[c.name] ? 'ตั้งเพดาน' : c.amount > limits[c.name] ? 'เกินเพดาน ' + baht(c.amount - limits[c.name]) + ' · แก้' : 'เหลือ ' + baht(limits[c.name] - c.amount) + ' จาก ' + baht(limits[c.name]) + ' · แก้'}</button></div><span class="amt">${baht(c.amount)}</span></div>`).join('')
+    || '<div class="empty">ยังไม่มีรายจ่ายเดือนนี้</div>');
+  const td = now.getDate(), upTo = a => sum(a.filter(e => Number((e.date || '').slice(8, 10)) <= td));
+  const pv = pk && mSel === curM ? upTo(D.expenses.filter(e => ym(e.date) === pk)) : 0, gap = upTo(list) - pv;
+  $('#mPace').textContent = pv ? `ถึงวันที่ ${td} ใช้${gap > 0 ? 'มากกว่า' : 'น้อยกว่า'}เดือนก่อน ${baht(Math.abs(gap))}` : '';
+  const pay = {};
+  list.forEach(e => { const w = who(e); (pay[w] = pay[w] || {n: 0, a: 0, c: e.cat}).n++; pay[w].a += Number(e.amount || 0); });
+  $('#topCard').style.display = list.length ? '' : 'none';
+  $('#tops').innerHTML = Object.keys(pay).sort((a, b) => pay[b].a - pay[a].a).slice(0, 5).map(w =>
+    `<div class="row"><span class="ic">${CAT_IC[pay[w].c] || CAT_IC.x}</span><div class="grow"><div class="ell">${esc(w)}</div><small>${pay[w].n} ครั้ง</small></div><span class="amt">${baht(pay[w].a)}</span></div>`).join('');
+  renderList(list);
+  const outs = outsAll.filter(t => ym(t.date) === mSel);
+  $('#outCard').style.display = outs.length ? '' : 'none';
+  $('#outN').textContent = outs.length + ' รายการ · ' + baht(sum(outs));
+  paged($('#outs'), outs.map(t =>
+    `<div class="row"><span class="ic">${t.cls === 'bank_to_cash' ? '<svg class="i" aria-hidden="true"><use href="#i-banknote"/></svg>' : '<svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>'}</span><div class="grow"><div class="ell">${esc(t.what)}</div><small>${thDate(t.date)}</small></div><span class="amt">${baht(t.amount)}</span></div>`), 'ไม่มีรายการ');
+  $('#mChips').innerHTML = mKeys.map(k => `<button class="${k === mSel ? 'on' : ''}" data-m="${k}">${mName(k)}</button>`).join('');
+}
+const pickM = e => { const b = e.target.closest('[data-m]'); if (!b) return; const x = $('#mChips').scrollLeft; mSel = b.dataset.m; cSel = ''; $('#expQ').value = ''; renderMoney(); $('#mChips').scrollLeft = x; };
+$('#mChips').addEventListener('click', pickM); $('#bars').addEventListener('click', pickM);
+const setLimit = n => {
+  const v = prompt(`เพดานต่อเดือน หมวด${n} (บาท) · เว้นว่าง = เลิกใช้`, limits[n] || '');
+  if (v === null) return;
+  const x = Math.max(0, Number(v.replace(/[^\d.]/g, '')) || 0);
+  if (x) limits[n] = x; else delete limits[n];
+  store.set('mon-limits', JSON.stringify(limits)); renderMoney();
+};
+$('#expQ').addEventListener('input', () => renderList(D.expenses.filter(e => ym(e.date) === mSel)));
+const pickCat = e => { const l = e.target.closest('[data-l]'); if (l) return setLimit(l.dataset.l); const r = e.target.closest('[data-c]'); if (!r) return; cSel = cSel === r.dataset.c ? '' : r.dataset.c; renderMoney(); };
+$('#cats').addEventListener('click', pickCat);
+$('#cats').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('[data-l]')) pickCat(e); });
+renderMoney();
+
+// รายได้ทั้งปี: นับเป็นรายได้เฉพาะก้อนที่เลือกประเภทแล้ว ที่เหลือแสดงแยก ไม่เดา
+const IN = D.inflow || {rows: []};
+$('#incCard').style.display = IN.rows.length ? '' : 'none';
+if (IN.rows.length) {
+  const yr = IN.rows.map(r => r.date.slice(0, 4)).sort().pop(), rows = IN.rows.filter(r => r.date.slice(0, 4) === yr), all = sum(rows);
+  const G = [['income', 'รายได้', 'var(--blue)'], ['not', 'ไม่ใช่รายได้ (โอนผ่าน ยืม คนให้)', '#b9d9ff'], ['unsorted', 'ยังไม่ได้แยก', '#ffd58a']].map(g => ({n: g[1], c: g[2], a: sum(rows.filter(r => r.group === g[0]))}));
+  $('#incY').textContent = 'พ.ศ. ' + (Number(yr) + 543);
+  $('#incTotal').textContent = baht(G[0].a);
+  $('#incSub').textContent = 'เงินเข้าจากคนอื่นทั้งหมด ' + baht(all);
+  $('#incStack').innerHTML = G.map(g => `<i style="width:${g.a / (all || 1) * 100}%;background:${g.c}"></i>`).join('');
+  $('#incLeg').innerHTML = G.map(g => `<div class="legrow"><i style="background:${g.c}"></i><span>${g.n}</span><b>${baht(g.a)}</b></div>`).join('');
+  const mon = TH_M.map((n, i) => { const m = rows.filter(r => Number(r.date.slice(5, 7)) === i + 1); return {n: n, a: sum(m), inc: sum(m.filter(r => r.group === 'income'))}; });
+  const top = Math.max.apply(null, mon.map(m => m.a).concat(1));
+  $('#incBars').innerHTML = mon.map(m => `<div title="${baht(m.a)}"><i style="height:${m.a / top * 80}%"><u style="height:${m.a ? m.inc / m.a * 100 : 0}%"></u></i>${m.n}</div>`).join('');
+  $('#incNote').textContent = 'สีฟ้า = รายได้ · สีเหลือง = ยังไม่ได้แยกหรือไม่ใช่รายได้ · ' + IN.note;
+  const by = {};
+  rows.forEach(r => { const w = r.who.replace(/\s+/g, ' '), k = /^(บริษัท|บจก|ห้าง)|[A-Z]/.test(w) ? w : w.split(' ')[0]; (by[k] = by[k] || {w: r.who, n: 0, a: 0}).n++; by[k].a += r.amount; });
+  paged($('#incWho'), Object.keys(by).sort((a, b) => by[b].a - by[a].a).map(k =>
+    `<div class="row"><span class="ic">${CAT_IC['โอนให้คน']}</span><div class="grow"><div class="ell">${esc(by[k].w)}</div><small>${by[k].n} ครั้ง</small></div><span class="amt">${baht(by[k].a)}</span></div>`), 'ไม่มีรายการ', 5);
+}
 
 // subscriptions + calendar
 $('#subsTotal').textContent = 'รวม ' + baht(D.sub_monthly) + ' ต่อเดือน · ' + D.subscriptions.length + ' บริการ';
 const subRow = s => {
   const d = s.renewal ? daysTo(s.renewal) : null;
   const when = d === null ? '' : d < 0 ? `เลยกำหนด ${-d} วัน (ยังไม่ได้อัปเดต)` : `ตัดเงิน ${thDate(s.renewal)} · อีก ${d} วัน`;
-  return `<div class="row"><span class="ic">🔁</span><div class="grow">${esc(s.name)}<small>${when}</small></div><span class="amt">${baht(s.price)}</span></div>`;
+  return `<div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg></span><div class="grow">${esc(s.name)}<small>${when}</small></div><span class="amt">${baht(s.price)}</span></div>`;
 };
 $('#subsList').innerHTML = D.subscriptions.map(subRow).join('') || '<div class="empty">ไม่มีสมาชิกรายเดือน</div>';
 $('#renewals').innerHTML = D.subscriptions.filter(s => s.renewal && daysTo(s.renewal) >= 0).map(subRow).join('') || '<div class="empty">ไม่มี</div>';
 $('#events').innerHTML = D.events.map(e =>
-  `<div class="row"><span class="ic">📌</span><div class="grow">${esc(e.title)}<small>${thDate(e.start)} · อีก ${daysTo(e.start)} วัน</small></div><span class="tag">นัด</span></div>`).join('')
-  || '<div class="empty"><b>📅</b>ไม่มีนัดที่กำลังจะถึง</div>';
+  `<div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><div class="grow">${esc(e.title)}<small>${thDate(e.start)} · อีก ${daysTo(e.start)} วัน</small></div><span class="tag">นัด</span></div>`).join('')
+  || '<div class="empty"><b><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></b>ไม่มีนัดที่กำลังจะถึง</div>';
 
 // bank
 const G_TH = {expense: 'รายจ่าย', transfer: 'โอน', unknown: 'ยังไม่รู้'};
 function renderBank(g) {
   const list = D.bank_recent.filter(t => g === 'all' || t.group === g);
-  $('#bankList').innerHTML = list.map(t =>
-    `<div class="row"><span class="ic">${t.group === 'expense' ? '💸' : t.group === 'transfer' ? '🔀' : '❔'}</span><div class="grow"><div class="ell">${esc(t.what)}</div><small>${thDate(t.date)} · ${G_TH[t.group] || t.group}</small></div><span class="amt">${baht(t.amount)}</span></div>`).join('')
-    || '<div class="empty">ไม่มีรายการ</div>';
+  paged($('#bankList'), list.map(t =>
+    `<div class="row"><span class="ic">${t.group === 'expense' ? '<svg class="i" aria-hidden="true"><use href="#i-receipt-text"/></svg>' : t.group === 'transfer' ? '<svg class="i" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>' : '<svg class="i" aria-hidden="true"><use href="#i-circle-help"/></svg>'}</span><div class="grow"><div class="ell">${esc(t.what)}</div><small>${thDate(t.date)} · ${G_TH[t.group] || t.group}</small></div><span class="amt">${baht(t.amount)}</span></div>`), 'ไม่มีรายการ');
 }
 $('#bankChips').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -712,9 +831,9 @@ $('#bankChips').addEventListener('click', e => {
   renderBank(b.dataset.g);
 });
 renderBank('all');
-$('#bankSub').textContent = `${D.bank_recent.length} รายการล่าสุด · ยังไม่รู้ประเภท ${D.bank_unknown || 0} รายการ`;
+$('#bankSub').textContent = `${D.bank_recent.length} รายการ · ยังไม่รู้ประเภท ${D.bank_unknown || 0} รายการ`;
 $('#bankMonths').innerHTML = (D.bank_months || []).map(m =>
-  `<div class="row"><span class="ic">🗓️</span><div class="grow">${esc(m.label)}<small>${m.n} รายการ · โอน ${baht(m.transfer)}</small></div><span class="amt">${baht(m.expense)}</span></div>`).join('')
+  `<div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><div class="grow">${esc(m.label)}<small>${m.n} รายการ · โอน ${baht(m.transfer)}</small></div><span class="amt">${baht(m.expense)}</span></div>`).join('')
   || '<div class="empty">ยังไม่มีข้อมูล</div>';
 
 // AI + food
@@ -722,17 +841,17 @@ const ai = D.ai || [];
 $('#aiMonth').textContent = baht(ai.reduce((s, r) => s + r.month, 0));
 $('#aiSubs').textContent = baht(ai.reduce((s, r) => s + r.monthly, 0));
 $('#aiList').innerHTML = ai.map(r =>
-  `<div class="row"><span class="ic">🤖</span><div class="grow">${esc(r.name)}<small>รวมที่บันทึก ${baht(r.all)}${r.monthly ? ' · รายเดือน ' + baht(r.monthly) : ''}</small></div><span class="amt">${baht(r.month)}</span></div>`).join('')
+  `<div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg></span><div class="grow">${esc(r.name)}<small>รวมที่บันทึก ${baht(r.all)}${r.monthly ? ' · รายเดือน ' + baht(r.monthly) : ''}</small></div><span class="amt">${baht(r.month)}</span></div>`).join('')
   || '<div class="empty">ยังไม่มีค่า AI</div>';
 const F = D.food || {items: [], month_total: 0};
 $('#foodSub').textContent = `เดือนนี้ ${baht(F.month_total)} · ${F.items.length} รายการ`;
 $('#foodList').innerHTML = F.items.map(f =>
-  `<div class="row"><span class="ic">🍜</span><div class="grow">${esc(f.name)}<small>${thDate(f.date)}${f.calories ? ' · ' + f.calories + ' kcal' : ''}</small></div><span class="amt">${baht(f.amount)}</span></div>`).join('')
-  || '<div class="empty"><b>🍜</b>ยังไม่มีบันทึกอาหาร</div>';
+  `<div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-utensils"/></svg></span><div class="grow">${esc(f.name)}<small>${thDate(f.date)}${f.calories ? ' · ' + f.calories + ' kcal' : ''}</small></div><span class="amt">${baht(f.amount)}</span></div>`).join('')
+  || '<div class="empty"><b><svg class="i" aria-hidden="true"><use href="#i-utensils"/></svg></b>ยังไม่มีบันทึกอาหาร</div>';
 
 // profile
 const C = D.counts || {};
-$('#pStats').innerHTML = [['🧾', 'บันทึกค่าใช้จ่าย', C.expenses], ['🏦', 'รายการธนาคาร', C.tx], ['🔁', 'สมาชิกรายเดือน', C.subs], ['📅', 'นัด', C.events]]
+$('#pStats').innerHTML = [['<svg class="i" aria-hidden="true"><use href="#i-receipt-text"/></svg>', 'บันทึกค่าใช้จ่าย', C.expenses], ['<svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg>', 'รายการธนาคาร', C.tx], ['<svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>', 'สมาชิกรายเดือน', C.subs], ['<svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg>', 'นัด', C.events]]
   .map(([i, n, v]) => `<div class="row"><span class="ic">${i}</span><div class="grow">${n}</div><span class="amt">${v == null ? 0 : v}</span></div>`).join('');
 
 // chat: answers from local data only (no AI, no internet)
@@ -822,7 +941,7 @@ $('#chatPic').addEventListener('change', () => {
   const o = outbox[0];
   sendMon(o.t || o, undefined, o.id).then(() => { outbox.shift(); saveOutbox(); if (!outbox.length) toast('ส่งบันทึกที่ค้างไว้ให้ Mon แล้ว'); else flush(); }).catch(() => {});
 })();
-say(`สวัสดีครับ ${D.owner || ''}\nวันนี้มีอะไรให้ Mon ช่วยไหมครับ? 😊`, 'mon');
+say(`สวัสดีครับ ${D.owner || ''}\nวันนี้มีอะไรให้ Mon ช่วยไหมครับ?`, 'mon');
 $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('#chatInput').value.trim(); if (t) { $('#chatInput').value = ''; ask(t); } });
 document.querySelector('.quick').addEventListener('click', e => {
   if (e.target.tagName !== 'BUTTON') return;
