@@ -63,9 +63,11 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
 .empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:14px}
 .empty b{display:block;font-size:40px;margin-bottom:8px}
 /* chat */
-#v-chat{display:none;flex-direction:column;padding-bottom:84px}
+#v-chat{display:none;flex-direction:column;padding-bottom:84px;overflow:hidden}
+.android #v-chat{padding-bottom:108px}
+#botPick{flex:none;margin:0 0 8px}
 #v-chat.active{display:flex}
-#msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:4px 0 12px}
+#msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:4px 0 12px}
 .bubble{max-width:82%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.55;white-space:pre-line}
 .bubble.mon{background:#fff;align-self:flex-start;border-top-left-radius:6px;box-shadow:0 3px 10px rgba(61,139,242,.1)}
 .bubble{word-break:break-word}
@@ -330,8 +332,9 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
 <!-- CHAT -->
 <section class="view" id="v-chat">
   <div class="head"><a class="back" href="#home">‹</a><div class="avatar"><img src="mon-cat.jpg" alt=""></div><div><h1 style="font-size:18px">Mon</h1><small id="chatSub">Personal CEO</small></div></div>
+  <div class="chips" id="botPick" role="group" aria-label="เลือกคนที่จะคุย"></div>
   <div id="msgs"></div>
-  <div class="quick">
+  <div class="quick" id="quick">
     <button>เดือนนี้ใช้ไปกี่บาท</button><button>มีนัดอะไรบ้าง</button><button>สมาชิกอะไรจะตัดเงิน</button><button>ใช้กับ AI ไปเท่าไหร่</button><button>บัญชี SCB เดือนนี้</button><button>กินอะไรไปบ้าง</button><button>บันทึก: </button>
   </div>
   <form id="chatForm"><button type="button" class="clip" id="clipBtn" aria-label="แนบรูป"><svg class="i" aria-hidden="true"><use href="#i-paperclip"/></svg></button><input type="file" id="chatPic" accept="image/*" hidden><input id="chatInput" placeholder="ถาม หรือบันทึก เช่น กินข้าว 50 บาท" autocomplete="off"><button aria-label="ส่ง"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button></form>
@@ -422,7 +425,7 @@ body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);backgrou
 <section class="view" id="v-food">
   <div class="head"><a class="back" href="#home">‹</a><div><h1>อาหาร</h1><small id="foodSub"></small></div></div>
   <div class="card" id="foodList"></div>
-  <p class="foot">บันทึกผ่าน Mon ใน Telegram เช่น “กินข้าวมันไก่ 50 บาท”</p>
+  <p class="foot">พิมพ์หรือส่งรูปในแชท เช่น “กินข้าวมันไก่ 50 บาท” · เก็บแค่ข้อมูล ไม่เก็บรูป</p>
 </section>
 
 <!-- SETTINGS -->
@@ -979,15 +982,33 @@ function say(t, who) { const d = document.createElement('div'); d.className = 'b
 
 // ต่อบอท Mon จริง: เปิดจาก Mac (Wi-Fi) ใช้ api/chat ที่เดียวกัน · เปิดจากเว็บใช้ที่อยู่ tunnel ที่อยู่ในข้อมูลที่ล็อกรหัส
 const API = window.MON_DATA ? 'api/chat' : D.api;
-const isNote = t => /^\s*บันทึก/.test(t) || (/\d[\d,.]*\s*(บาท|฿)|฿\s*\d/.test(t) && !/\?|ไหม/.test(t));
-$('#chatSub').textContent = API ? 'ต่อกับบอท Mon แล้ว · บันทึกได้ ถามได้' : 'ตอบจากข้อมูลในเครื่อง';
+const isNote = t => !/ได้เงิน|เงินเข้า|เงินเดือน(เข้า|ออก)|รายได้|รายรับ|ได้รับ|โอนมา|โอนเข้า|ถูกหวย|ขายได้|ขายของได้/.test(t) && (/^\s*บันทึก/.test(t) || (/\d[\d,.]*\s*(บาท|฿)|฿\s*\d/.test(t) && !/\?|ไหม|มั้ย|มั๊ย|ยังไง|อย่างไร|เท่าไหร่|เท่าไร|กี่|อะไร|ควร|แนะนำ|ดีกว่า|หรือเปล่า|ป่าว|ป้ะ/.test(t)));
+// บอททีม MON: แต่ละตัวมีสกิลเฉพาะ ใช้ข้อมูลชุดเดียวกัน
+const TEAM = [
+  ['personal', 'Mon', 'คุยได้ทุกเรื่อง · บันทึกได้', ['เดือนนี้ใช้ไปกี่บาท', 'มีนัดอะไรบ้าง', 'วันนี้กินอะไรดี', 'สมาชิกอะไรจะตัดเงิน', 'บันทึก: ']],
+  ['zlife', 'กิน/ออกกำลัง', 'zLife · อาหาร ออกกำลัง สุขภาพ นัด', ['วันนี้กินอะไรดี งบ 100', 'จัดตารางออกกำลังกายที่บ้านให้หน่อย', 'วันนี้กินไปกี่แคล', 'ช่วยให้นอนดีขึ้นหน่อย']],
+  ['zmoney', 'เงิน', 'zMoney · รายจ่าย บิล ภาษี', ['เดือนนี้ใช้อะไรเยอะสุด', 'ลดค่าใช้จ่ายตรงไหนได้บ้าง', 'ภาษีปีนี้ต้องเตรียมอะไร']],
+  ['zinvest', 'ลงทุน', 'zInvest · หุ้น ทอง ความรู้ลงทุน', ['กองทุนรวมคืออะไร', 'ทองกับเงินฝากต่างกันยังไง']],
+  ['zresearch', 'หาข้อมูล', 'zResearch · ค้น สรุป เปรียบเทียบ', ['สรุปข่าววันนี้ให้หน่อย', 'เปรียบเทียบให้หน่อย: ']],
+  ['ztravel', 'เที่ยว', 'zTravel · ทริป ที่พัก ตั๋ว', ['เที่ยวใกล้กรุงเทพ 1 วัน งบ 1,000', 'จัดทริป 3 วัน: ']],
+  ['ztech', 'คอม/AI', 'zTech · คอม มือถือ แอป', ['มือถือช้าทำยังไง', 'AI ตัวไหนเหมาะกับงานผม']]];
+let bot = store.get('mon-bot') || 'personal';
+function pickBot(id) {
+  const b = TEAM.find(x => x[0] === id) || TEAM[0];
+  bot = b[0]; store.set('mon-bot', bot);
+  $('#chatSub').textContent = API ? b[2] : 'ตอบจากข้อมูลในเครื่อง';
+  $('#botPick').innerHTML = TEAM.map(x => `<button class="${x === b ? 'on' : ''}" aria-pressed="${x === b}" data-b="${x[0]}">${x[1]}</button>`).join('');
+  $('#quick').innerHTML = b[3].map(q => `<button>${q}</button>`).join('');
+}
+$('#botPick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickBot(b.dataset.b); });
+pickBot(bot);
 // ถามซ้ำด้วย id เดิมจนได้คำตอบ (เน็ตหลุด/จอดับระหว่างรอก็ไม่เสีย) · เซิร์ฟเวอร์ทำงานต่อ id ครั้งเดียว
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-async function sendMon(t, image, id = newId(), gap = 3000) {
+async function sendMon(t, image, id = newId(), gap = 3000, to = bot) {
   const end = Date.now() + 300000;
   for (;;) {
     try {
-      const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({text: t, image, id})});
+      const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({text: t, image, id, bot: to})});
       if (!r.ok) throw new Error(r.status);
       const j = await r.json();
       if (!j.pending) return j;
